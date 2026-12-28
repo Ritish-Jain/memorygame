@@ -1,0 +1,33 @@
+* { box-sizing: border-box; margin: 0 }
+:root { --cloth: #5a1030; --deep: #3d0820; --ink: #fff3dc; --thread: #ffab12 }
+html { height: 100%; background: var(--cloth) }
+body { min-height: 100%; display: grid; grid-template-rows: auto 1fr auto; gap: 14px; padding: 16px max(16px, 4vw); color: var(--ink); font: 500 1rem/1.4 ui-rounded, 'Hiragino Maru Gothic ProN', 'Trebuchet MS', system-ui, sans-serif }
+header, .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px }
+header { justify-content: space-between }
+h1 { font-size: clamp(1.5rem, 4vw, 2.2rem); line-height: 1.1 }
+b { font-size: 1.35rem; font-variant-numeric: tabular-nums }
+button, select { font: inherit; font-weight: 700; min-height: 44px; padding: 8px 14px; border-radius: 8px; border: 2px dashed var(--ink); background: var(--deep); color: var(--ink); cursor: pointer }
+button:hover, select:hover { background: #260414 }
+a { color: inherit }
+:focus-visible { outline: 3px solid var(--thread); outline-offset: 3px }
+main { display: grid; align-content: center; justify-items: center; gap: 12px }
+#hint { max-width: 60ch; text-align: center }
+#board { --cols: 4; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: clamp(6px, 1.4vmin, 14px); width: min(100%, calc((100dvh - 210px) * var(--cols) / var(--rows))) }
+.card { aspect-ratio: 1; min-height: 0; padding: 0; border: 0; background: none; perspective: 700px }
+.card:hover { background: none }
+.card span { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .38s cubic-bezier(.3, 1.3, .5, 1) }
+.card svg, .card i { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 10%; backface-visibility: hidden }
+.card i { background: repeating-linear-gradient(45deg, #ffffff12 0 3px, #0000 3px 9px), #a51d4d; border: 2px dashed #ffd9a0aa }
+.card svg { background: #2a0616; transform: rotateY(180deg) }
+.card.up span { transform: rotateY(180deg) }
+.card:not(.up):hover span { transform: rotateY(14deg) }
+.card.found svg { outline: 3px solid var(--thread); outline-offset: -1px }
+.card.miss { animation: shake .35s .3s }
+@keyframes shake { 25% { transform: translateX(-5px) } 75% { transform: translateX(5px) } }
+footer { text-align: center; font-size: .9rem }
+dialog { margin: auto; max-width: min(92vw, 26rem); padding: 26px; border: 3px dashed var(--thread); border-radius: 16px; background: var(--deep); color: var(--ink) }
+dialog::backdrop { background: #1c0310c0 }
+dialog > * + * { margin-top: 14px }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+@media (min-width: 700px) { #board.wide { --cols: 6 !important; --rows: 4 !important } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }
